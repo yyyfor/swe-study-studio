@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计数据密集型应用（第二版）· 架构图解与 70 条实战精粹 | DDIA 2e Visual Guide</title>
+  <meta name="description" content="基于 ddia.vonng.com/_print/ 构建的《设计数据密集型应用（第二版）》交互式前端图解指南：全书 3 大篇章 14 章结构脉络、15 幅定制架构/流程图与 70 条最实用工程观点。" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="quant.css" />
+</head>
+<body>
+  <!-- Top Reading Progress Bar -->
+  <div class="progress-bar" aria-hidden="true">
+    <div class="progress-bar__fill" id="progressFill"></div>
+  </div>
+
+  <!-- Mobile Top Header -->
+  <header class="mobile-header">
+    <button class="icon-btn" id="mobileMenuBtn" aria-label="打开目录">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="mobile-header__title">
+      <strong>DDIA 2e 图解指南</strong>
+      <div class="mobile-course-links">
+        <a href="index.html">Hub</a>
+        <span>·</span>
+        <a href="quant.html">Quant</a>
+        <span>·</span>
+        <a href="interview.html">Interview</a>
+        <span>·</span>
+        <a href="sysdesign.html">SysDesign</a>
+        <span>·</span>
+        <a href="ddia.html" class="is-current">DDIA</a>
+      </div>
+    </div>
+    <button class="icon-btn" id="mobileThemeBtn" aria-label="切换深浅色主题">
+      <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <!-- Left Sticky Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="全书章节导航">
+      <!-- Unified Course Switcher -->
+      <nav class="course-switcher" aria-label="学习路线切换">
+        <a href="index.html" class="course-switcher__link">Hub</a>
+        <a href="quant.html" class="course-switcher__link">Quant</a>
+        <a href="interview.html" class="course-switcher__link">Interview</a>
+        <a href="sysdesign.html" class="course-switcher__link">SysDesign</a>
+        <a href="ddia.html" class="course-switcher__link is-current">DDIA 2e</a>
+      </nav>
+
+      <div class="sidebar__header">
+        <a href="#top" class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <rect x="2" y="3" width="24" height="6" rx="2" fill="#2563EB"/>
+              <rect x="2" y="11" width="24" height="6" rx="2" fill="#D97706"/>
+              <rect x="2" y="19" width="24" height="6" rx="2" fill="#0D9488"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__title">DDIA 第二版图解</span>
+            <span class="brand__sub">设计数据密集型应用</span>
+          </span>
+        </a>
+        <button class="icon-btn theme-toggle" id="themeToggle" title="切换深浅色模式" aria-label="切换深浅色模式">
+          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="sidebar__search">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="searchInput" placeholder="搜索章节、概念、观点… (如 LSM, 2PC, CDC)" autocomplete="off" />
+        <button class="search-clear" id="searchClear" aria-label="清除搜索" hidden>×</button>
+      </div>
+
+      <!-- View Mode Switcher -->
+      <div class="mode-switch" role="tablist" aria-label="视图模式切换">
+        <button class="mode-switch__btn is-active" data-mode="full" role="tab" aria-selected="true">
+          完整图解
+        </button>
+        <button class="mode-switch__btn" data-mode="takeaways" role="tab" aria-selected="false">
+          70 观点
+        </button>
+        <button class="mode-switch__btn" data-mode="quiz" role="tab" aria-selected="false">
+          测验总结
+        </button>
+      </div>
+
+      <!-- Mastery Tracker Pill -->
+      <div class="mastery-card" id="masteryCard">
+        <div class="mastery-card__row">
+          <span class="mastery-card__label">核心观点掌握</span>
+          <strong class="mastery-card__count" id="masteryCount">0 / 70</strong>
+        </div>
+        <div class="mastery-bar">
+          <div class="mastery-bar__fill" id="masteryBarFill" style="width:0%"></div>
+        </div>
+        <div class="mastery-card__row mastery-card__row--second">
+          <span class="mastery-card__label">随堂测验通关</span>
+          <strong class="mastery-card__count" id="quizMasteryCount">0 / 42</strong>
+        </div>
+        <div class="mastery-bar">
+          <div class="mastery-bar__fill mastery-bar__fill--quiz" id="quizMasteryBarFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic TOC Tree -->
+      <nav class="toc" id="tocContainer"></nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar__footer">
+        <a href="https://ddia.vonng.com/_print/" target="_blank" rel="noopener noreferrer" class="source-link">
+          <span>原书整页版 · ddia.vonng.com</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Editorial Content Area -->
+    <main class="main-content" id="top">
+      <!-- Hero Masthead -->
+      <section class="hero">
+        <div class="hero__meta">
+          <span class="badge badge--edition">第二版 · 2nd Edition</span>
+          <span class="hero__author">Martin Kleppmann 著 · 冯若航 (Vonng) 等译</span>
+          <a href="https://ddia.vonng.com/_print/" target="_blank" rel="noopener noreferrer" class="hero__source">
+            来源：ddia.vonng.com/_print/ ↗
+          </a>
+        </div>
+        <h1 class="hero__title">设计数据密集型应用</h1>
+        <p class="hero__subtitle">
+          将全书 <strong>3 大篇章、14 个章节</strong> 的核心系统思想，从冗长描述转化为 <strong>15 幅高密度架构/流程图</strong>、<strong>70 条工程实战黄金观点</strong> 与 <strong>42 道分级随堂测验及章节总结</strong>，助你自底向上打通并扎实掌握现代数据系统设计。
+        </p>
+
+        <!-- Key Numbers Strip -->
+        <div class="stats-strip">
+          <div class="stat-item">
+            <span class="stat-item__num">3</span>
+            <span class="stat-item__label">核心篇章</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__num">14</span>
+            <span class="stat-item__label">完整章节</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__num">15</span>
+            <span class="stat-item__label">定制图解</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__num">70</span>
+            <span class="stat-item__label">实用工程观点</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__num">42</span>
+            <span class="stat-item__label">随堂测验题</span>
+          </div>
+        </div>
+
+        <!-- Part Quick Filters -->
+        <div class="filter-bar" id="partFilterBar" aria-label="按篇章筛选">
+          <button class="filter-chip is-active" data-part="all">全部篇章 (14 章)</button>
+          <button class="filter-chip filter-chip--p1" data-part="part1">I · 数据系统基础 (Ch 1–5)</button>
+          <button class="filter-chip filter-chip--p2" data-part="part2">II · 分布式数据 (Ch 6–10)</button>
+          <button class="filter-chip filter-chip--p3" data-part="part3">III · 衍生数据 (Ch 11–14)</button>
+        </div>
+      </section>
+
+      <!-- Full Book Architecture Panorama -->
+      <section class="panorama-card" id="panoramaSection">
+        <div class="panorama-card__header">
+          <div>
+            <span class="eyebrow">BOOK ARCHITECTURE MAP · 点击任意章节卡片直达详情</span>
+            <h2 class="panorama-card__title">全书三层架构全景图（自底向上知识地图）</h2>
+          </div>
+          <button class="btn-zoom" id="zoomPanoramaBtn" data-diagram-key="panorama" data-diagram-title="全书三层架构全景图">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            全屏放大
+          </button>
+        </div>
+        <div class="diagram-stage diagram-stage--panorama" id="panoramaContainer"></div>
+        <p class="diagram-caption">
+          <strong>读图指引：</strong>第一部分（蓝）夯实单机存储、数据模型与演化基石；第二部分（橙）深入多机复制、分片、事务与共识的分布式深水区；第三部分（青）以批处理与流处理将异构系统集成，最终回归数据工程的社会责任。
+        </p>
+      </section>
+
+      <!-- Search Results Status Banner -->
+      <div class="search-status" id="searchStatus" hidden>
+        <span id="searchStatusText"></span>
+        <button class="link-btn" id="resetFiltersBtn">重置筛选</button>
+      </div>
+
+      <!-- Main Chapters Container (Full Visual Guide View) -->
+      <div id="chaptersView"></div>
+
+      <!-- 70 Takeaways Cheat-Sheet View -->
+      <section id="takeawaysView" class="takeaways-hub" hidden></section>
+
+      <!-- Quiz & Summary Hub View -->
+      <section id="quizView" class="quiz-hub" hidden></section>
+
+      <!-- Glossary Quick Reference -->
+      <section class="glossary-section" id="glossarySection">
+        <div class="section-head">
+          <span class="eyebrow">APPENDIX · 高频核心术语速查</span>
+          <h2>DDIA 高频术语精解</h2>
+          <p>精选原书《术语表》中最常引发概念混淆的 12 个核心系统术语，一句话精准辨析。</p>
+        </div>
+        <div class="glossary-grid" id="glossaryGrid"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="site-footer__inner">
+          <div>
+            <strong>《设计数据密集型应用（第二版）》可视化结构与实战精粹</strong>
+            <p>内容结构与核心脉络整理自开源中文译本 <a href="https://ddia.vonng.com/_print/" target="_blank" rel="noopener noreferrer">ddia.vonng.com/_print/</a>，原著 Martin Kleppmann（O'Reilly Media）。</p>
+          </div>
+          <a href="#top" class="back-top">回到顶部 ↑</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Diagram Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox__panel">
+      <div class="lightbox__bar">
+        <div class="lightbox__heading">
+          <span class="eyebrow" id="lightboxEyebrow">架构图解</span>
+          <h3 id="lightboxTitle">图表详情</h3>
+        </div>
+        <div class="lightbox__actions">
+          <button class="icon-btn" id="zoomOutBtn" title="缩小" aria-label="缩小">−</button>
+          <span class="zoom-level" id="zoomLevel">100%</span>
+          <button class="icon-btn" id="zoomInBtn" title="放大" aria-label="放大">+</button>
+          <button class="icon-btn" id="zoomResetBtn" title="重置缩放" aria-label="重置缩放">1:1</button>
+          <button class="icon-btn lightbox__close" id="lightboxClose" title="关闭 (ESC)" aria-label="关闭">✕</button>
+        </div>
+      </div>
+      <div class="lightbox__canvas" id="lightboxCanvas">
+        <div class="lightbox__svg-wrap" id="lightboxSvgWrap"></div>
+      </div>
+      <div class="lightbox__footer" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="diagrams.js"></script>
+  <script src="quizzes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

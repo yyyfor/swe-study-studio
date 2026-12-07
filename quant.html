@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantMemo Route 03 × KnowPi 量化学习工作室 | Senior SWE to Quant</title>
+  <meta name="description" content="基于 QuantMemo Route 03 (512 篇 / 16 阶段) 与 KnowPi 费曼互动教学架构构建的双向中英双语量化学习工作室，结合 DDIA 2e 工程心智模型。" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="quant.css" />
+</head>
+<body class="knowpi-app">
+  <!-- ==================== MODE 1: OVERVIEW / NOTES / ROADMAP / SOURCES SHELL ==================== -->
+  <div id="kpOverviewShell">
+    <!-- Top Sticky Bar -->
+    <header class="kp-topbar">
+      <div class="kp-topbar__left">
+        <a href="index.html" class="kp-wordmark">
+          <span>KnowPi</span> × QuantStudio
+        </a>
+        <nav class="kp-nav-pills" aria-label="Course Switcher">
+          <a href="index.html" class="kp-nav-pill" data-i18n="navHub">首页 Hub</a>
+          <a href="quant.html" class="kp-nav-pill is-active" data-i18n="navQuant">Quant 量化</a>
+          <a href="interview.html" class="kp-nav-pill" data-i18n="navInterview">Tech 面试</a>
+          <a href="sysdesign.html" class="kp-nav-pill" data-i18n="navSysDesign">系统设计</a>
+          <a href="ddia.html" class="kp-nav-pill" data-i18n="navDdia">DDIA 2e</a>
+        </nav>
+        <span class="kp-breadcrumb" id="topBreadcrumb">首页 &gt; QuantMemo Route 03 · 16 阶段</span>
+      </div>
+
+      <div class="kp-topbar__right">
+        <span class="kp-streak-pill" id="overviewStreak" title="学习连击积分 / Study Streak">⚡ 0</span>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-toggle__btn is-active" data-lang-btn="zh">中文</button>
+          <button type="button" class="lang-toggle__btn" data-lang-btn="en">EN</button>
+        </div>
+        <button class="icon-btn" id="themeToggle" title="切换深浅色主题 / Toggle Theme" aria-label="Toggle Theme">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="kp-shell">
+      <!-- 72px Left Vertical Icon Rail (KnowPi 4 Tabs) -->
+      <aside class="kp-rail" aria-label="Studio Navigation">
+        <button type="button" class="kp-rail__btn is-active" data-rail-tab="learn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span data-i18n="railLearn">学习</span>
+        </button>
+        <button type="button" class="kp-rail__btn" data-rail-tab="notes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span data-i18n="railNotes">笔记</span>
+        </button>
+        <button type="button" class="kp-rail__btn" data-rail-tab="roadmap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          <span data-i18n="railRoadmap">路线 512</span>
+        </button>
+        <button type="button" class="kp-rail__btn" data-rail-tab="sources">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span data-i18n="railSources">来源</span>
+        </button>
+      </aside>
+
+      <!-- Main Overview Content Area -->
+      <main class="kp-overview-main">
+        <!-- TAB 1: LEARN (Course Header + Panorama + Connected 22-Chapter Timeline) -->
+        <section id="tabLearn" class="kp-overview-col"></section>
+
+        <!-- TAB 2: NOTES (Compiled Rich-Text Document + Toolbar + Markdown Export) -->
+        <section id="tabNotes" class="kp-overview-col kp-overview-col--wide" hidden></section>
+
+        <!-- TAB 3: 512 ROADMAP CHECKLIST (Full QuantMemo Route 03 Searchable Index) -->
+        <section id="tabRoadmap" class="kp-overview-col kp-overview-col--wide" hidden></section>
+
+        <!-- TAB 4: SOURCES & ROSETTA STONE GLOSSARY -->
+        <section id="tabSources" class="kp-overview-col kp-overview-col--wide" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODE 2: DISTRACTION-FREE CHAPTER READER ==================== -->
+  <div id="kpReaderView" class="kp-reader" hidden>
+    <header class="kp-reader-header">
+      <div class="kp-reader-bar">
+        <button type="button" class="kp-reader-close" id="readerCloseBtn" aria-label="关闭返回目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span id="readerCloseLabel">目录</span>
+        </button>
+        <div class="kp-reader-title" id="readerTitle">Chapter · 1/1</div>
+        <div class="kp-topbar__right">
+          <div class="lang-toggle" role="group" aria-label="Reader Language">
+            <button type="button" class="lang-toggle__btn is-active" data-lang-btn="zh">中</button>
+            <button type="button" class="lang-toggle__btn" data-lang-btn="en">EN</button>
+          </div>
+          <span class="kp-streak-pill" id="readerStreak">⚡ 0</span>
+        </div>
+      </div>
+      <div class="kp-reader-progress" role="progressbar" aria-label="章节进度">
+        <div class="kp-reader-progress__fill" id="readerProgressFill"></div>
+      </div>
+    </header>
+
+    <article class="kp-reader-stream" id="readerStream"></article>
+  </div>
+
+  <!-- ==================== DIAGRAM LIGHTBOX MODAL ==================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox__panel">
+      <div class="lightbox__bar">
+        <div class="lightbox__heading">
+          <span class="eyebrow" id="lightboxEyebrow">KnowPi 概念图解</span>
+          <h3 id="lightboxTitle">Diagram</h3>
+        </div>
+        <div class="lightbox__actions">
+          <button class="icon-btn" id="zoomOutBtn" aria-label="Zoom Out">−</button>
+          <span class="zoom-level" id="zoomLevel">100%</span>
+          <button class="icon-btn" id="zoomInBtn" aria-label="Zoom In">+</button>
+          <button class="icon-btn" id="zoomResetBtn" aria-label="Reset Zoom">1:1</button>
+          <button class="icon-btn lightbox__close" id="lightboxClose" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="lightbox__canvas" id="lightboxCanvas">
+        <div class="lightbox__svg-wrap" id="lightboxSvgWrap"></div>
+      </div>
+      <div class="lightbox__footer" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script src="quant-data-p1.js"></script>
+  <script src="quant-data-p2.js"></script>
+  <script src="quant-knowpi-lessons.js"></script>
+  <script src="quant-diagrams.js"></script>
+  <script src="quant-quizzes.js"></script>
+  <script src="quant-app.js"></script>
+</body>
+</html>

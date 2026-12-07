@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senior &amp; Staff System Design Studio · KnowPi Interactive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="quant.css" />
+</head>
+<body class="knowpi-app">
+  <!-- TOPBAR -->
+  <header class="kp-topbar">
+    <div class="kp-topbar__left">
+      <a class="kp-wordmark" href="index.html">
+        <span>SD</span>
+        <span id="topBrandTitle">系统设计 Studio</span>
+      </a>
+      <nav class="kp-nav-pills" aria-label="Study Hub Switcher">
+        <a class="kp-nav-pill" href="index.html" id="navHub">总览 Hub</a>
+        <a class="kp-nav-pill" href="quant.html" id="navQuant">Quant 量化</a>
+        <a class="kp-nav-pill" href="interview.html" id="navInterview">技术面试</a>
+        <a class="kp-nav-pill active" href="sysdesign.html" id="navSysDesign">系统设计</a>
+        <a class="kp-nav-pill" href="ddia.html" id="navDdia">DDIA 2e</a>
+      </nav>
+    </div>
+    <div class="kp-topbar__right">
+      <button class="kp-streak-pill" id="streakBadgeBtn" type="button" title="Daily Streak">
+        🔥 <span id="streakNum">1</span>
+      </button>
+      <button class="kp-tool-btn" id="langSwitchBtn" type="button">EN</button>
+      <button class="kp-tool-btn" id="themeToggleBtn" type="button" title="Toggle Theme">☾</button>
+    </div>
+  </header>
+
+  <!-- OVERVIEW SHELL -->
+  <div id="kpOverviewShell">
+    <div class="kp-shell">
+      <!-- 72px KnowPi Left Navigation Rail -->
+      <aside class="kp-rail" id="kpRail" aria-label="Workspace Sections">
+        <button class="kp-rail__btn active" data-tab="learn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span id="railLearnLbl">学习</span>
+        </button>
+        <button class="kp-rail__btn" data-tab="matrix" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span id="railMatrixLbl">选型表</span>
+        </button>
+        <button class="kp-rail__btn" data-tab="notes" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span id="railNotesLbl">笔记</span>
+        </button>
+        <button class="kp-rail__btn" data-tab="playbook" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="railPlaybookLbl">估算表</span>
+        </button>
+      </aside>
+
+      <!-- MAIN OVERVIEW STAGE -->
+      <main class="kp-overview-main">
+        <!-- TAB: LEARN -->
+        <div id="tabLearn" class="kp-overview-col">
+          <div class="kp-lesson-header">
+            <div class="kp-lesson-header__top">
+              <div>
+                <div class="kp-course-tag" id="heroKicker">PREPARATION · THINKING EVOLUTION · PRODUCTION SOLUTION · STAFF DRILLS</div>
+                <h1 id="heroTitle">Senior &amp; Staff 系统设计精讲 Studio</h1>
+                <p class="kp-lesson-sub" id="heroSub">
+                  每道经典高频系统设计均严格遵循「准备 (SLO/估算/Schema) → 推导演化 (V1→V3/权衡) → 生产落地方案 (读写链路/故障隔离) → 交互验收」四阶段精讲。
+                </p>
+              </div>
+              <div class="kp-header-actions">
+                <button class="kp-btn-primary" id="continueStudyBtn" type="button">开始第 0 课 →</button>
+              </div>
+            </div>
+            <div class="kp-progress-track">
+              <div class="kp-progress-fill" id="overviewProgressFill" style="width:0%"></div>
+            </div>
+            <div class="kp-progress-meta">
+              <span id="statCompletedPill">已完成 0 / 14 课</span>
+              <span id="statQuizPill">已刷对 0 / 36 道演练题</span>
+              <span id="statPctPill">进度 0%</span>
+            </div>
+          </div>
+
+          <!-- Panoramic SVG Card -->
+          <div class="kp-toc-card">
+            <div class="kp-toc-card__head">
+              <span id="panoHeading">10 大经典案例 + 九大缓存模式全景（点击直达）</span>
+              <button class="kp-btn-soft" id="zoomPanoramaBtn" type="button">🔍 放大全景</button>
+            </div>
+            <div class="kp-diagram-frame" id="panoramaContainer"></div>
+          </div>
+
+          <!-- KnowPi Spine TOC -->
+          <div class="kp-toc-card">
+            <div class="kp-toc-card__head">
+              <span id="tocHeading">系统设计路线 · 14 个交互章节</span>
+              <span id="tocProgressText">0 / 14 已完成</span>
+            </div>
+            <div class="kp-toc-list" id="tocList"></div>
+          </div>
+        </div>
+
+        <!-- TAB: CASE COMPARISON MATRIX -->
+        <div id="tabMatrix" class="kp-overview-col kp-overview-col--wide" hidden>
+          <div class="kp-lesson-header">
+            <div class="kp-course-tag">ARCHITECTURE DECISION MATRIX</div>
+            <h1 id="matrixHeading">10 大经典系统设计横向对比与核心不变量速览</h1>
+            <p class="kp-lesson-sub" id="matrixSub">从读写比例、主力存储、核心瓶颈、演化破局方案一眼打通系统设计选型条件反射</p>
+          </div>
+          <div id="matrixTableWrap" class="kp-table-wrap"></div>
+        </div>
+
+        <!-- TAB: NOTES -->
+        <div id="tabNotes" class="kp-overview-col" hidden>
+          <div class="kp-notes-doc">
+            <div class="kp-editor-bar">
+              <div>
+                <h2 id="notesHeading" style="margin:0;font-size:1.15rem">个人系统设计白板笔记 (Markdown)</h2>
+                <p id="notesSub" style="margin:4px 0 0;font-size:0.84rem;color:var(--kp-text-muted)">点击各案例内的「✍️ 收入笔记」随时汇总你的 Trade-Off 模板，可导出本地留存</p>
+              </div>
+              <div class="kp-editor-tools">
+                <button class="kp-tool-btn" id="seedNotesBtn" type="button">✨ 自动生成 45m 模板</button>
+                <button class="kp-btn-primary" id="exportNotesBtn" type="button">⬇ 导出 system-design-notes.md</button>
+              </div>
+            </div>
+            <textarea id="notesEditor" placeholder="# Senior System Design Notes&#10;&#10;记录你的容量速算锚点、防超卖状态机与 Trade-Off 口癖..."></textarea>
+          </div>
+        </div>
+
+        <!-- TAB: PLAYBOOK & NUMBERS -->
+        <div id="tabPlaybook" class="kp-overview-col kp-overview-col--wide" hidden>
+          <div class="kp-lesson-header">
+            <div class="kp-course-tag">45-MIN PLAYBOOK &amp; CAPACITY MATH</div>
+            <h1 id="playbookHeading">面试官最看重的容量速算数字与 9 大缓存故障清单</h1>
+            <p class="kp-lesson-sub" id="playbookSub">背熟以下常用数量级，白板计算 QPS / RAM / 存储不卡壳；点击模块直达详细拆解</p>
+          </div>
+          <div id="playbookContent"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN KNOWPI READER VIEW -->
+  <div id="kpReaderView" class="kp-reader" hidden>
+    <header class="kp-reader-bar">
+      <button class="kp-reader-close" id="readerBackBtn" type="button" title="返回总览">✕</button>
+      <div class="kp-reader-title" id="readerCrumb">Case Study</div>
+      <div class="kp-reader-progress" title="Progress">
+        <div class="kp-reader-progress__fill" id="readerProgressFill"></div>
+      </div>
+      <span id="readerStepText" style="font-size:0.8rem;color:var(--kp-text-muted);font-family:'JetBrains Mono',monospace">1 / 1</span>
+      <button class="kp-tool-btn" id="readerLangBtn" type="button">EN</button>
+      <button class="kp-tool-btn" id="readerThemeBtn" type="button">☾</button>
+    </header>
+
+    <article class="kp-reader-stream" id="readerStream"></article>
+
+    <footer class="kp-reader-footer">
+      <button class="kp-btn-soft" id="prevChapterBtn" type="button">← 上一案例</button>
+      <button class="kp-btn-primary" id="completeChapterBtn" type="button">✓ 完成本案例并进入下一章</button>
+      <button class="kp-btn-soft" id="nextChapterBtn" type="button">下一案例 →</button>
+    </footer>
+  </div>
+
+  <!-- SVG LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox__panel" style="width:min(1100px,95vw);max-height:90vh;overflow:auto;background:var(--kp-surface);border-radius:16px;padding:18px;position:relative;z-index:2">
+      <button class="kp-reader-close" id="lightboxClose" type="button" aria-label="Close" style="position:absolute;top:12px;right:12px">✕</button>
+      <div id="lightboxContent"></div>
+    </div>
+  </div>
+
+  <script src="sysdesign-data-p1.js"></script>
+  <script src="sysdesign-data-p2.js"></script>
+  <script src="sysdesign-diagrams.js"></script>
+  <script src="sysdesign-app.js"></script>
+</body>
+</html>

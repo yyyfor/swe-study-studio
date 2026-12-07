@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KnowPi × Senior SWE StudyStudio — Quant · Interview · System Design · DDIA 2e</title>
+  <meta name="description" content="高级软件工程师 4 合 1 双语交互学习工作室：QuantMemo 量化路线 + Java/Python/Kotlin 算法云原生中间件高频面试 + 10 大 System Design 全流程精讲 + DDIA 第二版图解指南。" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="quant.css" />
+</head>
+<body class="knowpi-app">
+  <!-- Unified Sticky Topbar -->
+  <header class="kp-topbar">
+    <div class="kp-topbar__left">
+      <a href="index.html" class="kp-wordmark">
+        <span>KnowPi</span> × StudyStudio
+      </a>
+      <nav class="kp-nav-pills" aria-label="Course Switcher">
+        <a href="index.html" class="kp-nav-pill is-active" data-hub-i18n="navHub">首页 Hub</a>
+        <a href="quant.html" class="kp-nav-pill" data-hub-i18n="navQuant">Quant 量化</a>
+        <a href="interview.html" class="kp-nav-pill" data-hub-i18n="navInterview">技术面试</a>
+        <a href="sysdesign.html" class="kp-nav-pill" data-hub-i18n="navSysDesign">系统设计</a>
+        <a href="ddia.html" class="kp-nav-pill" data-hub-i18n="navDdia">DDIA 2e</a>
+      </nav>
+    </div>
+
+    <div class="kp-topbar__right">
+      <span class="kp-streak-pill" id="hubStreak">⚡ 0</span>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-toggle__btn is-active" data-lang-btn="zh">中文</button>
+        <button type="button" class="lang-toggle__btn" data-lang-btn="en">EN</button>
+      </div>
+      <button class="icon-btn" id="themeToggle" title="切换深浅色主题 / Toggle Theme" aria-label="Toggle Theme">
+        <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="hub-shell" id="hubRoot"></main>
+
+  <script src="hub.js"></script>
+</body>
+</html>
